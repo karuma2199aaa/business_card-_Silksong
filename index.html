@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hollow Knight Style</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Подключаем шрифты (Cinzel для заголовка, Cormorant Garamond для меню) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background">
+        <!-- Красное свечение от земли -->
+        <div class="glow-base"></div>
+        <div class="glow-intense"></div>
+        
+        <!-- Частицы огня (искры) -->
+        <canvas id="embers"></canvas>
+        
+
+    </div>
+    
+    <!-- Виньетка для затемнения по краям (создает эффект мрачности) -->
+    <div class="vignette"></div>
+
+    <div class="content" id="main-menu">
+        <!-- ============================================================== -->
+        <!-- 1. ВЕРХНИЙ УЗОР (ОРНАМЕНТ С МАСКОЙ)                            -->
+        <!-- Это код для рисования верхнего белого узора (SVG картинка).    -->
+        <!-- Если он вам больше не нужен, можете удалить весь тег <svg> ... </svg> -->
+        <!-- ============================================================== -->
+        <div class="title-container">
+            <svg viewBox="0 0 300 50" class="ornament">
+                <path d="M 120 25 Q 90 5 50 25 T 10 25 Q 30 10 70 30 T 120 25" fill="none" stroke="white" stroke-width="2"/>
+                <path d="M 80 25 Q 60 45 40 25" fill="none" stroke="white" stroke-width="1.5"/>
+                <circle cx="20" cy="25" r="2" fill="white"/>
+                
+                <path d="M 180 25 Q 210 5 250 25 T 290 25 Q 270 10 230 30 T 180 25" fill="none" stroke="white" stroke-width="2"/>
+                <path d="M 220 25 Q 240 45 260 25" fill="none" stroke="white" stroke-width="1.5"/>
+                <circle cx="280" cy="25" r="2" fill="white"/>
+            
+                <path d="M 150 45 C 130 45 135 15 150 10 C 165 15 170 45 150 45 Z" fill="white"/>
+                <ellipse cx="144" cy="28" rx="3.5" ry="7" fill="#020000"/>
+                <ellipse cx="156" cy="28" rx="3.5" ry="7" fill="#020000"/>
+                <path d="M 143 12 Q 140 0 135 -5 Q 142 0 148 10" fill="white"/>
+                <path d="M 157 12 Q 160 0 165 -5 Q 158 0 152 10" fill="white"/>
+            </svg>
+
+            <!-- ============================================================== -->
+            <!-- 2. ГЛАВНЫЙ ЗАГОЛОВОК (ТЕКСТ)                                   -->
+            <!-- Здесь вы можете поменять ваше имя и название портфолио.        -->
+            <!-- <h1> - это самый большой текст. <h2> - текст поменьше.         -->
+            <!-- ============================================================== -->
+            <h1>KARUMA VAMP</h1>
+            <h2>PORTFOLIO</h2>
+            
+            <!-- ============================================================== -->
+            <!-- 3. НИЖНИЙ УЗОР                                                 -->
+            <!-- Это код маленького узора под текстом PORTFOLIO                 -->
+            <!-- ============================================================== -->
+            <svg viewBox="0 0 200 30" class="ornament bottom-ornament">
+                <path d="M 80 15 Q 50 0 10 15 Q 50 30 80 15" fill="none" stroke="white" stroke-width="2"/>
+                <path d="M 120 15 Q 150 0 190 15 Q 150 30 120 15" fill="none" stroke="white" stroke-width="2"/>
+                <circle cx="100" cy="15" r="5" fill="none" stroke="white" stroke-width="1.5"/>
+                <circle cx="100" cy="15" r="2" fill="white"/>
+            </svg>
+
+            <!-- ============================================================== -->
+            <!-- 4. ЛИНИЯ-РАЗДЕЛИТЕЛЬ С РОМБИКОМ                                -->
+            <!-- ============================================================== -->
+            <div class="divider">
+                <div class="line"></div>
+                <div class="diamond"></div>
+                <div class="line"></div>
+            </div>
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- 5. МЕНЮ НАВИГАЦИИ                                              -->
+        <!-- Здесь находятся ваши ссылки-кнопки.                            -->
+        <!-- Чтобы добавить новую кнопку, просто скопируйте строчку <a>...</a> -->
+        <!-- Вместо знака "#" потом можно вставить ссылку на другую страницу-->
+        <!-- (например href="about.html" или href="https://t.me/ваш_телеграм") -->
+        <!-- ============================================================== -->
+        <nav class="menu">
+            <a href="#" onclick="showSection('about')">About</a>
+            <a href="#" onclick="showSection('projects')">Projects</a>
+            <a href="#" onclick="showSection('contact')">Contact</a>
+        </nav>
+    </div>
+
+    <!-- Раздел About (Инвентарь в стиле Hollow Knight) -->
+    <div class="content hidden section-content" id="about">
+        <div class="hk-inventory-container">
+            <!-- Вкладки сверху -->
+            <div class="inventory-tabs">
+                <span class="active">ОСНАЩЕНИЕ</span>
+            </div>
+            
+            <div class="inventory-main">
+                <!-- Левая колонка: Гвоздь -->
+                <div class="inventory-left">
+                    
+                    <div class="nail-section">
+                        <div class="nail-icon">
+                            <svg viewBox="0 0 50 100">
+                                <path d="M 25 10 L 35 40 L 35 80 L 25 90 L 15 80 L 15 40 Z" fill="none" stroke="white" stroke-width="2"/>
+                                <path d="M 25 10 L 25 90" fill="none" stroke="white" stroke-width="1"/>
+                                <path d="M 20 85 L 30 85" fill="none" stroke="white" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div class="nail-info">
+                            <div class="nail-name">VScode</div>
+                            <div class="nail-desc">Ткач цифрового полотна. Клинок, способный разрезать хаос неструктурированных данных и превратить его в совершенный алгоритм</div>
+                        </div>
+                    </div>
+
+                    <div class="nail-section">
+                        <div class="nail-icon">
+                            <svg viewBox="0 0 50 100">
+                                <path d="M 25 10 L 35 40 L 35 80 L 25 90 L 15 80 L 15 40 Z" fill="none" stroke="white" stroke-width="2"/>
+                                <path d="M 25 10 L 25 90" fill="none" stroke="white" stroke-width="1"/>
+                                <path d="M 20 85 L 30 85" fill="none" stroke="white" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div class="nail-info">
+                            <div class="nail-name">Antygravity</div>
+                            <div class="nail-desc">Инструмент, ломающий привычные законы логики. Для тех, кто привык кодить вопреки стандартам</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Правая колонка: Навыки и Чармы -->
+                <div class="inventory-right">
+                    <div class="skills-title">ДУШИ (НАВЫКИ)</div>
+                    <div class="souls-grid">
+                        <!-- Навык 1: Python -->
+                        <div class="soul-skill-container">
+                            <div class="soul-vessel small-vessel">
+                                <div class="soul-fill" style="height: 70%;"></div>
+                            </div>
+                            <div class="soul-skill-label">Python<br>70%</div>
+                        </div>
+                        <!-- Навык 2: HTML/CSS -->
+                        <div class="soul-skill-container">
+                            <div class="soul-vessel small-vessel">
+                                <div class="soul-fill" style="height: 90%;"></div>
+                            </div>
+                            <div class="soul-skill-label">HTML/CSS<br>90%</div>
+                        </div>
+                        <!-- Навык 3: C# -->
+                        <div class="soul-skill-container">
+                            <div class="soul-vessel small-vessel">
+                                <div class="soul-fill" style="height: 20%;"></div>
+                            </div>
+                            <div class="soul-skill-label">C#<br>20%</div>
+                        </div>
+                    </div>
+                    
+                    <div class="charms-title" style="margin-top: 20px;">ИНСТРУМЕНТЫ</div>
+                    <div class="charms-grid">
+                        <div class="charm-item">
+                            <div class="charm-slot">
+                                <!-- Вставьте путь к вашей картинке в src -->
+                                <img src="data:image/png;base64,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" alt="" class="charm-img">
+                            </div>
+                            <div class="charm-label">Git</div>
+                        </div>
+                        <div class="charm-item">
+                            <div class="charm-slot">
+                                <img src="data:image/jpeg;base64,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" alt="" class="charm-img">
+                            </div>
+                            <div class="charm-label">VS Code</div>
+                        </div>
+                        <div class="charm-item">
+                            <div class="charm-slot">
+                                <img src="data:image/png;base64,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" alt="" class="charm-img">
+                            </div>
+                            <div class="charm-label">Node.js</div>
+                        </div>
+                        <div class="charm-item">
+                            <div class="charm-slot">
+                                <img src="data:image/jpeg;base64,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" alt="" class="charm-img">
+                            </div>
+                            <div class="charm-label">Figma</div>
+                        </div>
+                        <div class="charm-item">
+                            <div class="charm-slot">
+                                <img src="data:image/png;base64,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" alt="" class="charm-img">
+                            </div>
+                            <div class="charm-label">Unity</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <a href="#" class="back-button inventory-back" onclick="showSection('main-menu')">Закрыть меню</a>
+        </div>
+    </div>
+
+    <!-- Раздел Projects (Карточки в стиле Hollow Knight) -->
+    <div class="content hidden section-content" id="projects" style="justify-content: flex-start; padding-top: 10vh;">
+        <div class="select-profile-title">Выбрать проект</div>
+        
+        <div class="divider">
+            <div class="line"></div>
+            <div class="diamond"></div>
+            <div class="line"></div>
+        </div>
+        
+        <div class="hk-cards-wrapper">
+            <!-- Карточка 1 (Заполненная) -->
+            <div class="hk-card">
+                <!-- ВСТАВЬТЕ ВАШУ ССЫЛКУ В href НИЖЕ (вместо #) -->
+                <a href="https://github.com/karuma2199aaa/business_card-_Silksong.git" class="hk-card-link">
+                    <div class="hk-card-frame">
+                        <div class="corner top-left"></div>
+                        <div class="corner top-right"></div>
+                        <div class="corner bottom-right"></div>
+                        
+                        <!-- ВСТАВЬТЕ ССЫЛКУ НА КАРТИНКУ В url() НИЖЕ -->
+                        <div class="hk-card-content filled" style="background: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcYKLiNZ75rFqVJOQ7RfxnsaVTZxMwt7mcnmcpK6UnS65BNVQkZZDjVoI&s') center/cover;">
+                            <div class="card-gradient-overlay"></div>
+                            <div class="card-bottom-info" style="align-items: center; width: 100%; margin-right: 0; padding-bottom: 10px;">
+                                <div class="card-title-hk" style="font-size: 2rem;">portfolio</div>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+                <div class="hk-card-number">1.</div>
+            </div>
+
+            <!-- Карточка 2 (Заполненная, красная тематика) -->
+            <div class="hk-card">
+                <!-- ВСТАВЬТЕ ВАШУ ССЫЛКУ В href НИЖЕ (вместо #) -->
+                <a href="#" class="hk-card-link">
+                    <div class="hk-card-frame">
+                        <div class="corner top-left"></div>
+                        <div class="corner top-right"></div>
+                        <div class="corner bottom-right"></div>
+                        
+                        <!-- ВСТАВЬТЕ ССЫЛКУ НА КАРТИНКУ В url() НИЖЕ -->
+                        <div class="hk-card-content filled" style="background: url('') center/cover;">
+                            <div class="card-gradient-overlay" style="background: linear-gradient(to bottom, rgba(0,0,0,0) 40%, rgba(200,30,0,0.8) 100%);"></div>
+                            <div class="card-bottom-info" style="align-items: center; width: 100%; margin-right: 0; padding-bottom: 10px;">
+                                <div class="card-title-hk" style="font-size: 2rem;">Аптека</div>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+                <div class="hk-card-number">2.</div>
+            </div>
+
+            <!-- Карточка 3 (Заполненная) -->
+            <div class="hk-card">
+                <!-- ВСТАВЬТЕ ВАШУ ССЫЛКУ В href НИЖЕ (вместо #) -->
+                <a href="#" class="hk-card-link">
+                    <div class="hk-card-frame">
+                        <div class="corner top-left"></div>
+                        <div class="corner top-right"></div>
+                        <div class="corner bottom-right"></div>
+                        
+                        <!-- ВСТАВЬТЕ ССЫЛКУ НА КАРТИНКУ В url() НИЖЕ -->
+                        <div class="hk-card-content filled" style="background: url('https://images.unsplash.com/photo-1555680202-c86f0e12f086?q=80&w=400&auto=format&fit=crop') center/cover;">
+                            <div class="card-gradient-overlay"></div>
+                            <div class="card-bottom-info" style="align-items: center; width: 100%; margin-right: 0; padding-bottom: 10px;">
+                                <div class="card-title-hk" style="font-size: 2rem;">Бот Discord</div>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+                <div class="hk-card-number">3.</div>
+            </div>
+
+            <!-- Карточка 4 (Заполненная) -->
+            <div class="hk-card">
+                <!-- ВСТАВЬТЕ ВАШУ ССЫЛКУ В href НИЖЕ (вместо #) -->
+                <a href="#" class="hk-card-link">
+                    <div class="hk-card-frame">
+                        <div class="corner top-left"></div>
+                        <div class="corner top-right"></div>
+                        <div class="corner bottom-right"></div>
+                        
+                        <!-- ВСТАВЬТЕ ССЫЛКУ НА КАРТИНКУ В url() НИЖЕ -->
+                        <div class="hk-card-content filled" style="background: url('https://images.unsplash.com/photo-1542831371-29b0f74f9713?q=80&w=400&auto=format&fit=crop') center/cover;">
+                            <div class="card-gradient-overlay"></div>
+                            <div class="card-bottom-info" style="align-items: center; width: 100%; margin-right: 0; padding-bottom: 10px;">
+                                <div class="card-title-hk" style="font-size: 2rem;">Сайт-визитка</div>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+                <div class="hk-card-number">4.</div>
+            </div>
+        </div>
+        
+        <div style="margin-top: 40px; text-align: center;">
+            <a href="#" class="back-button" style="border:none; background:none; font-size: 1.8rem;" onclick="showSection('main-menu')">Назад</a>
+        </div>
+    </div>
+
+    <!-- Раздел Contact (Вокзал Рогачей / Stag Station) -->
+    <div class="content hidden section-content" id="contact" style="justify-content: center; padding-top: 5vh; background: rgba(0,0,0,0.6);">
+        <div class="stag-station-container">
+            <!-- Верхний орнамент -->
+            <div class="stag-top-ornament">
+                <svg viewBox="0 0 400 60" class="stag-ornament-svg">
+                    <path d="M 180 30 Q 200 5 220 30" fill="none" stroke="white" stroke-width="2"/>
+                    <circle cx="200" cy="20" r="3" fill="white"/>
+                    <path d="M 50 30 L 160 30 M 240 30 L 350 30" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="1.5"/>
+                    <path d="M 120 30 Q 150 15 180 30 Q 150 45 120 30 Z" fill="none" stroke="white" stroke-width="1.5"/>
+                    <path d="M 280 30 Q 250 15 220 30 Q 250 45 280 30 Z" fill="none" stroke="white" stroke-width="1.5"/>
+                    <!-- Голова жука-рогача (стилизованная) -->
+                    <path d="M 190 30 L 195 45 L 205 45 L 210 30 Z" fill="none" stroke="white" stroke-width="2"/>
+                    <path d="M 195 45 L 185 55 M 205 45 L 215 55" fill="none" stroke="white" stroke-width="2"/>
+                </svg>
+            </div>
+            
+            <div class="stag-main">
+                <!-- Левое меню -->
+                <div class="stag-menu">
+                    <div class="stag-menu-title">Вокзалы</div>
+                    <div class="stag-divider"></div>
+                    <ul class="stag-list">
+                        <li class="stag-item active" onclick="selectStation(0, 'https://t.me/your_telegram')">
+                            <span class="stag-cursor left-cursor">
+                                <svg viewBox="0 0 20 20" width="15" height="15"><path d="M 15 5 L 5 10 L 15 15 Z" fill="white"/></svg>
+                            </span>
+                            <span class="stag-icon">
+                                <svg viewBox="0 0 20 20" width="16" height="16">
+                                    <path d="M 4 8 C 4 2, 16 2, 16 8 C 16 14, 10 18, 10 18 C 10 18, 4 14, 4 8 Z" fill="none" stroke="white" stroke-width="2"/>
+                                    <circle cx="7" cy="8" r="1.5" fill="white"/>
+                                    <circle cx="13" cy="8" r="1.5" fill="white"/>
+                                    <path d="M 6 4 Q 3 0 0 2 M 14 4 Q 17 0 20 2" fill="none" stroke="white" stroke-width="2"/>
+                                </svg>
+                            </span>
+                            Telegram
+                            <span class="stag-cursor right-cursor">
+                                <svg viewBox="0 0 20 20" width="15" height="15"><path d="M 5 5 L 15 10 L 5 15 Z" fill="white"/></svg>
+                            </span>
+                        </li>
+                        <li class="stag-item" onclick="selectStation(1, 'https://instagram.com/your_instagram')">
+                            <span class="stag-cursor left-cursor">
+                                <svg viewBox="0 0 20 20" width="15" height="15"><path d="M 15 5 L 5 10 L 15 15 Z" fill="white"/></svg>
+                            </span>
+                            <span class="stag-icon">
+                                <svg viewBox="0 0 20 20" width="16" height="16">
+                                    <path d="M 4 8 C 4 2, 16 2, 16 8 C 16 14, 10 18, 10 18 C 10 18, 4 14, 4 8 Z" fill="none" stroke="white" stroke-width="2"/>
+                                    <circle cx="7" cy="8" r="1.5" fill="white"/>
+                                    <circle cx="13" cy="8" r="1.5" fill="white"/>
+                                    <path d="M 6 4 Q 3 0 0 2 M 14 4 Q 17 0 20 2" fill="none" stroke="white" stroke-width="2"/>
+                                </svg>
+                            </span>
+                            Instagram
+                            <span class="stag-cursor right-cursor">
+                                <svg viewBox="0 0 20 20" width="15" height="15"><path d="M 5 5 L 15 10 L 5 15 Z" fill="white"/></svg>
+                            </span>
+                        </li>
+                        <li class="stag-item" onclick="selectStation(2, 'mailto:your@email.com')">
+                            <span class="stag-cursor left-cursor">
+                                <svg viewBox="0 0 20 20" width="15" height="15"><path d="M 15 5 L 5 10 L 15 15 Z" fill="white"/></svg>
+                            </span>
+                            <span class="stag-icon">
+                                <svg viewBox="0 0 20 20" width="16" height="16">
+                                    <path d="M 4 8 C 4 2, 16 2, 16 8 C 16 14, 10 18, 10 18 C 10 18, 4 14, 4 8 Z" fill="none" stroke="white" stroke-width="2"/>
+                                    <circle cx="7" cy="8" r="1.5" fill="white"/>
+                                    <circle cx="13" cy="8" r="1.5" fill="white"/>
+                                    <path d="M 6 4 Q 3 0 0 2 M 14 4 Q 17 0 20 2" fill="none" stroke="white" stroke-width="2"/>
+                                </svg>
+                            </span>
+                            Email
+                            <span class="stag-cursor right-cursor">
+                                <svg viewBox="0 0 20 20" width="15" height="15"><path d="M 5 5 L 15 10 L 5 15 Z" fill="white"/></svg>
+                            </span>
+                        </li>
+                        <li class="stag-item" onclick="selectStation(3, 'https://github.com/your_github')">
+                            <span class="stag-cursor left-cursor">
+                                <svg viewBox="0 0 20 20" width="15" height="15"><path d="M 15 5 L 5 10 L 15 15 Z" fill="white"/></svg>
+                            </span>
+                            <span class="stag-icon">
+                                <svg viewBox="0 0 20 20" width="16" height="16">
+                                    <path d="M 4 8 C 4 2, 16 2, 16 8 C 16 14, 10 18, 10 18 C 10 18, 4 14, 4 8 Z" fill="none" stroke="white" stroke-width="2"/>
+                                    <circle cx="7" cy="8" r="1.5" fill="white"/>
+                                    <circle cx="13" cy="8" r="1.5" fill="white"/>
+                                    <path d="M 6 4 Q 3 0 0 2 M 14 4 Q 17 0 20 2" fill="none" stroke="white" stroke-width="2"/>
+                                </svg>
+                            </span>
+                            GitHub
+                            <span class="stag-cursor right-cursor">
+                                <svg viewBox="0 0 20 20" width="15" height="15"><path d="M 5 5 L 15 10 L 5 15 Z" fill="white"/></svg>
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Правая карта -->
+                <div class="stag-map-container">
+                    <svg viewBox="0 0 500 400" class="stag-map-svg">
+                        <defs>
+                            <radialGradient id="glow-grad" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="rgba(255,255,255,0.6)" />
+                                <stop offset="100%" stop-color="rgba(255,255,255,0)" />
+                            </radialGradient>
+                            <pattern id="track-pattern" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                                <line x1="0" y1="4" x2="8" y2="4" stroke="rgba(255,255,255,0.7)" stroke-width="1.5" />
+                            </pattern>
+                        </defs>
+                        
+                        <!-- Пути (Track lines) -->
+                        <g class="stag-tracks">
+                            <path d="M 150 150 L 250 250 L 350 200 L 250 100 Z" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="8"/>
+                            <path d="M 150 150 L 250 250 L 350 200 L 250 100 Z" fill="none" stroke="url(#track-pattern)" stroke-width="6"/>
+                            <path d="M 150 150 L 250 250 L 350 200 L 250 100 Z" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="1"/>
+                            
+                            <path d="M 250 250 L 180 320 L 100 250 L 150 150" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="8"/>
+                            <path d="M 250 250 L 180 320 L 100 250 L 150 150" fill="none" stroke="url(#track-pattern)" stroke-width="6"/>
+                            <path d="M 250 250 L 180 320 L 100 250 L 150 150" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="1"/>
+
+                            <path d="M 350 200 L 420 120 L 320 80 L 250 100" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="8"/>
+                            <path d="M 350 200 L 420 120 L 320 80 L 250 100" fill="none" stroke="url(#track-pattern)" stroke-width="6"/>
+                            <path d="M 350 200 L 420 120 L 320 80 L 250 100" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="1"/>
+                        </g>
+
+                        <!-- Узлы-станции (Nodes) -->
+                        <g class="map-node" id="node-0" transform="translate(250, 100)" onclick="selectStation(0, 'https://t.me/your_telegram')">
+                            <circle cx="0" cy="0" r="10" fill="#000" stroke="white" stroke-width="3"/>
+                            <text x="18" y="-15" fill="rgba(255,255,255,0.7)" font-family="Arial" font-size="12" style="font-family:'Cormorant Garamond'">ↈ</text>
+                            <text x="18" y="0" fill="rgba(255,255,255,0.7)" font-family="Arial" font-size="10">TG</text>
+                        </g>
+                        
+                        <g class="map-node" id="node-1" transform="translate(350, 200)" onclick="selectStation(1, 'https://instagram.com/your_instagram')">
+                            <circle cx="0" cy="0" r="10" fill="#000" stroke="white" stroke-width="3"/>
+                            <text x="-25" y="-20" fill="rgba(255,255,255,0.7)" font-family="Arial" font-size="12" style="font-family:'Cormorant Garamond'">ↇ</text>
+                            <text x="-25" y="-5" fill="rgba(255,255,255,0.7)" font-family="Arial" font-size="10">IG</text>
+                        </g>
+
+                        <g class="map-node" id="node-2" transform="translate(250, 250)" onclick="selectStation(2, 'mailto:your@email.com')">
+                            <circle cx="0" cy="0" r="10" fill="#000" stroke="white" stroke-width="3"/>
+                            <text x="18" y="-10" fill="rgba(255,255,255,0.7)" font-family="Arial" font-size="12" style="font-family:'Cormorant Garamond'">Ↄ</text>
+                            <text x="18" y="5" fill="rgba(255,255,255,0.7)" font-family="Arial" font-size="10">EM</text>
+                        </g>
+
+                        <g class="map-node" id="node-3" transform="translate(150, 150)" onclick="selectStation(3, 'https://github.com/your_github')">
+                            <circle cx="0" cy="0" r="10" fill="#000" stroke="white" stroke-width="3"/>
+                            <text x="-30" y="10" fill="rgba(255,255,255,0.7)" font-family="Arial" font-size="12" style="font-family:'Cormorant Garamond'">ↂ</text>
+                            <text x="-30" y="25" fill="rgba(255,255,255,0.7)" font-family="Arial" font-size="10">GH</text>
+                        </g>
+
+                        <!-- Маркер (Голова рыцаря) -->
+                        <g id="map-marker" transform="translate(250, 100)" style="transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);">
+                            <circle cx="0" cy="0" r="40" fill="url(#glow-grad)"/>
+                            <!-- Иконка рыцаря -->
+                            <g transform="scale(1.5)">
+                                <path d="M 4 8 C 4 2, 16 2, 16 8 C 16 14, 10 18, 10 18 C 10 18, 4 14, 4 8 Z" fill="rgba(0,0,0,0.8)" stroke="white" stroke-width="1.5" transform="translate(-10, -10)"/>
+                                <ellipse cx="-3" cy="-2" rx="1.5" ry="3" fill="white"/>
+                                <ellipse cx="3" cy="-2" rx="1.5" ry="3" fill="white"/>
+                                <path d="M -4 -6 Q -8 -12 -6 -16 Q -2 -10 -1 -6 Z" fill="white"/>
+                                <path d="M 4 -6 Q 8 -12 6 -16 Q 2 -10 1 -6 Z" fill="white"/>
+                            </g>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+            
+            <div class="stag-footer">
+                <a href="https://t.me/your_telegram" id="stag-travel-btn" class="stag-btn" target="_blank">Поехать (Z)</a>
+                <a href="#" class="stag-btn" onclick="showSection('main-menu')">Отменить (A)</a>
+            </div>
+            
+            <div class="stag-bottom-ornament">
+                <svg viewBox="0 0 200 30" width="200" height="30">
+                    <path d="M 100 5 L 100 25 M 70 15 L 130 15" fill="none" stroke="white" stroke-width="1"/>
+                    <path d="M 90 15 Q 100 5 110 15 Q 100 25 90 15 Z" fill="none" stroke="white" stroke-width="1.5"/>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
